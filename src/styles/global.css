@@ -254,6 +254,7 @@ html { scroll-padding-bottom: calc(var(--dolny-pasek) + 0.5rem); }
 }
 .szczegoly__kiedy strong { font-size: 1.2rem; }
 .szczegoly__kiedy--pilny { border-left-color: var(--kolor-pilny); }
+.szczegoly__akcje { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--odstep); }
 .szczegoly__dane { display: grid; gap: 0.75rem; margin: 0; }
 .szczegoly__dane dt { font-size: 0.85rem; font-weight: 600; color: var(--kolor-tekst-slaby); }
 .szczegoly__dane dd { margin: 0; }

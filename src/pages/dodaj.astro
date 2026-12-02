@@ -62,15 +62,30 @@ const przedmioty = [...new Set(seed.map(termin => termin.przedmiot))]
   small:empty, #problem-zapisu:empty { display: none; }
 </style>
 <script>
-  import { save, type Termin } from '../lib/store';
+  import { getById, save, type Termin } from '../lib/store';
   import { validateTermin } from '../lib/validate';
   import { url } from '../lib/url';
 
   const form = document.querySelector<HTMLFormElement>('#formularz')!;
+  // Tryb edycji: /dodaj?id=… wypełnia formularz istniejącym terminem.
+  const edytowany = getById(new URLSearchParams(location.search).get('id') ?? '');
+  if (edytowany) {
+    for (const [pole, wartosc] of Object.entries(edytowany)) {
+      if (pole === 'id') continue;
+      const kontrolki = form.querySelectorAll<HTMLInputElement>(`[name="${pole}"]`);
+      if (pole === 'typ') kontrolki.forEach(k => { k.checked = k.value === wartosc; });
+      else if (kontrolki[0]) kontrolki[0].value = wartosc;
+    }
+    document.querySelector('h1')!.textContent = 'Edytuj termin';
+    document.title = 'Edytuj termin · Planer sesji';
+    form.querySelector('button[type=submit]')!.textContent = 'Zapisz zmiany';
+  }
   form.addEventListener('submit', event => {
     event.preventDefault();
     const values = Object.fromEntries(new FormData(form)) as unknown as Omit<Termin, 'id'>;
     const errors = validateTermin(values);
+    // Edycja starego terminu nie może być zablokowana jego przeszłą datą, jeśli jej nie zmieniono.
+    if (edytowany && values.data === edytowany.data && errors.data?.startsWith('Wybierz dzisiejszą')) delete errors.data;
     let first: HTMLElement | undefined;
     for (const control of form.querySelectorAll<HTMLInputElement>('[aria-describedby]')) {
       const error = errors[control.name as keyof Termin];
@@ -80,7 +95,7 @@ const przedmioty = [...new Set(seed.map(termin => termin.przedmiot))]
     }
     if (first) { first.focus(); return; }
     try {
-      const saved = save(values);
+      const saved = save({ ...values, id: edytowany?.id });
       location.assign(url('/terminy') + '?zapisano=1&id=' + encodeURIComponent(saved.id));
     } catch {
       document.getElementById('problem-zapisu')!.textContent = 'Nie udało się zapisać terminu. Sprawdź dostęp do pamięci przeglądarki i spróbuj ponownie.';

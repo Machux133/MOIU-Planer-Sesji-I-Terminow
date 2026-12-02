@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
-import { getAll } from '../lib/store';
+import { getAll, save, type Termin } from '../lib/store';
 import { szczegolyUrl } from '../lib/format';
-import SzczegolyTerminu from './SzczegolyTerminu';
+import SzczegolyTerminu, { CofnijUsuniecie } from './SzczegolyTerminu';
 import TerminCard from './TerminCard';
 
 // Lista z filtrem po przedmiocie. Szeroki ekran: lista + szczegóły obok (praktyka 4),
 // wąski: karta prowadzi do osobnego ekranu /termin?id=. Stan trzymamy w adresie (?przedmiot=&id=).
 export default function ListaTerminow() {
-  const wszystkie = useMemo(getAll, []);
+  const [wersja, ustawWersje] = useState(0); // zmiana wymusza ponowny odczyt po usunięciu/cofnięciu
+  const [usuniety, ustawUsuniety] = useState<Termin>();
+  const wszystkie = useMemo(getAll, [wersja]);
   const przedmioty = useMemo(
     () => [...new Set(wszystkie.map((t) => t.przedmiot))].sort((a, b) => a.localeCompare(b, 'pl')),
     [wszystkie],
@@ -53,6 +55,12 @@ export default function ListaTerminow() {
 
   return (
     <>
+      {usuniety && (
+        <CofnijUsuniecie
+          usuniety={usuniety}
+          onCofnij={() => { save(usuniety); ustawUsuniety(undefined); ustawWersje((w) => w + 1); }}
+        />
+      )}
       {parametry.get('zapisano') === '1' && wszystkie.some(t => t.id === wybranyId) && <p role="status" className="karta">Termin zapisany.</p>}
       <div className="filtr filtr--pigulki" role="group" aria-label="Filtr przedmiotu">
         {['', ...przedmioty].map((p) => (
@@ -80,7 +88,7 @@ export default function ListaTerminow() {
         {wybrany && (
           <aside className="panel-szczegolow karta" aria-label="Szczegóły wybranego terminu">
             <p className="sr-only" role="status">Wybrany termin: {wybrany.przedmiot}, {wybrany.data}, {wybrany.godzina}</p>
-            <SzczegolyTerminu termin={wybrany} poziom={2} />
+            <SzczegolyTerminu termin={wybrany} poziom={2} onUsun={(t) => { ustawUsuniety(t); ustawWersje((w) => w + 1); }} />
             <a className="link-akcji" href={szczegolyUrl(wybrany.id)}>Otwórz szczegóły ›</a>
           </aside>
         )}
