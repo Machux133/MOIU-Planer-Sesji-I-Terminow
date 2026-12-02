@@ -30,10 +30,10 @@ Materiał do oddania w Teams: [K2 — zespół 8](K2-zespol-8.pdf). W ogłoszeni
 | 25.11 (L6) | Formularz: pola z etykietami (przedmiot jako lista wyboru, typ jako przyciski wyboru, natywne `date` i `time`, przypomnienie z domyślną wartością „1 dzień przed”), tylko potrzebne pola | `dodaj.astro` | Gotowe |
 | 25.11 (L6) | Walidacja: reguły w `validate.ts` (np. data nie z przeszłości), komunikaty przy polach przez `aria-describedby`, wpisane dane nie znikają po błędzie, fokus na pierwszym błędnym polu | `validate.ts`, `dodaj.astro` | Gotowe |
 | 25.11 (L6) | Zapis przez `save()` i przekierowanie do listy z komunikatem potwierdzającym | `dodaj.astro` | Gotowe |
-| 02.12 (L7) | Tryb edycji (`?id=` w formularzu) i przyciski „Edytuj termin” oraz „Usuń termin” na szczegółach | `dodaj.astro`, `termin.astro` | Do zrobienia |
-| 02.12 (L7) | Usuwanie z możliwością „Cofnij” (`remove()` zwraca usunięty termin) albo z potwierdzeniem | `termin.astro`, `store.ts` | Do zrobienia |
-| 02.12 (L7) | Obsługa klawiaturą całego przepływu (kolejność Tab, Enter w formularzu, widoczny fokus) | wszystkie strony | Do zrobienia |
-| 09.12 (L8) | Dostępność formularza: etykiety, komunikaty błędów odczytywane przez czytnik ekranu | `dodaj.astro` | Do zrobienia |
+| 02.12 (L7) | Tryb edycji (`?id=` w formularzu) i przyciski „Edytuj termin” oraz „Usuń termin” na szczegółach | `dodaj.astro`, `SzczegolyTerminu.tsx` | Gotowe. Zapis edycji zachowuje ID terminu. |
+| 02.12 (L7) | Usuwanie z możliwością „Cofnij” (`remove()` zwraca usunięty termin) albo z potwierdzeniem | `SzczegolyTerminu.tsx`, `ListaTerminow.tsx`, `store.ts` | Gotowe. Sprawdzone w panelu listy i na osobnym ekranie szczegółów. |
+| 02.12 (L7) | Obsługa klawiaturą całego przepływu (kolejność Tab, Enter w formularzu, widoczny fokus) | wszystkie strony | Sprawdzono Tab, widoczny fokus, przejście do treści i walidację po Enter. |
+| 09.12 (L8) | Dostępność formularza: etykiety, komunikaty błędów odczytywane przez czytnik ekranu | `dodaj.astro` | Etykiety i powiązania komunikatów są gotowe. Do sprawdzenia z czytnikiem ekranu. |
 
 ## Wspólne
 
