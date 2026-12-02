@@ -14,12 +14,14 @@ export default function NajblizszyTermin() {
       <CalendarPlus size={20} aria-hidden="true" /> Dodaj termin
     </a>
   );
+  const lista = <a className="link-akcji" href={url('/terminy')}>Zobacz wszystkie terminy ›</a>;
 
   if (!t) {
     return (
       <>
         <p className="karta">Brak nadchodzących terminów. Dodaj pierwszy, żeby widzieć tu odliczanie.</p>
         {dodaj}
+        <div>{lista}</div>
       </>
     );
   }
@@ -54,9 +56,9 @@ export default function NajblizszyTermin() {
           <ul className="lista">
             {reszta.slice(0, 3).map((n) => <li key={n.id}><TerminCard termin={n} /></li>)}
           </ul>
-          <p><a href={url('/terminy')}>Zobacz wszystkie terminy ({reszta.length + 1}) ›</a></p>
         </section>
       )}
+      <div>{lista}</div>
     </>
   );
 }

@@ -10,7 +10,7 @@ import { url } from '../lib/url';
     { etykieta: 'Terminy', href: url('/terminy') },
     { etykieta: 'Szczegóły' },
   ]} />
-  <p><a href={url('/terminy')}>‹ Wróć do listy</a></p>
+  <a class="link-akcji" href={url('/terminy')}>‹ Wróć do listy</a>
   <SzczegolyZAdresu client:only="react">
     <p slot="fallback">Ładowanie…</p>
   </SzczegolyZAdresu>

@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { getAll } from '../lib/store';
+import { szczegolyUrl } from '../lib/format';
 import SzczegolyTerminu from './SzczegolyTerminu';
 import TerminCard from './TerminCard';
 
@@ -11,9 +12,26 @@ export default function ListaTerminow() {
     () => [...new Set(wszystkie.map((t) => t.przedmiot))].sort((a, b) => a.localeCompare(b, 'pl')),
     [wszystkie],
   );
-  const start = new URLSearchParams(location.search);
-  const [filtr, setFiltr] = useState(start.get('przedmiot') ?? '');
-  const [wybranyId, setWybranyId] = useState(start.get('id') ?? '');
+  const [parametry, ustawParametry] = useState(() => new URLSearchParams(location.search));
+  const [szerokiEkran, ustawSzerokiEkran] = useState(() => matchMedia('(min-width: 48rem)').matches);
+  const filtr = parametry.get('przedmiot') ?? '';
+  const wybranyId = parametry.get('id') ?? '';
+
+  useEffect(() => {
+    const uklad = matchMedia('(min-width: 48rem)');
+    function odczytajAdres() {
+      ustawParametry(new URLSearchParams(location.search));
+    }
+    function zmienUklad(event: MediaQueryListEvent) {
+      ustawSzerokiEkran(event.matches);
+    }
+    window.addEventListener('popstate', odczytajAdres);
+    uklad.addEventListener('change', zmienUklad);
+    return () => {
+      window.removeEventListener('popstate', odczytajAdres);
+      uklad.removeEventListener('change', zmienUklad);
+    };
+  }, []);
 
   const widoczne = filtr ? wszystkie.filter((t) => t.przedmiot === filtr) : wszystkie;
   const wybrany = widoczne.find((t) => t.id === wybranyId) ?? widoczne[0];
@@ -22,21 +40,20 @@ export default function ListaTerminow() {
     const p = new URLSearchParams();
     if (przedmiot) p.set('przedmiot', przedmiot);
     if (id) p.set('id', id);
-    history.replaceState(null, '', p.size ? `?${p}` : location.pathname);
+    if (p.toString() === parametry.toString()) return;
+    history.pushState(null, '', p.size ? `?${p}` : location.pathname);
+    ustawParametry(p);
   }
   function zmienFiltr(p: string) {
-    setFiltr(p);
     zapiszAdres(p, '');
-    setWybranyId('');
   }
   function wybierz(id: string) {
-    setWybranyId(id);
     zapiszAdres(filtr, id);
   }
 
   return (
     <>
-      {start.get('zapisano') === '1' && wszystkie.some(t => t.id === start.get('id')) && <p role="status" className="karta">Termin zapisany.</p>}
+      {parametry.get('zapisano') === '1' && wszystkie.some(t => t.id === wybranyId) && <p role="status" className="karta">Termin zapisany.</p>}
       <div className="filtr filtr--pigulki" role="group" aria-label="Filtr przedmiotu">
         {['', ...przedmioty].map((p) => (
           <button key={p} type="button" className="pigulka" aria-pressed={filtr === p} onClick={() => zmienFiltr(p)}>
@@ -57,12 +74,14 @@ export default function ListaTerminow() {
       <div className="dwa-panele">
         <ul className="lista">
           {widoczne.map((t) => (
-            <li key={t.id}><TerminCard termin={t} wybrany={t.id === wybrany?.id} onWybierz={wybierz} /></li>
+            <li key={t.id}><TerminCard termin={t} wybrany={szerokiEkran && t.id === wybrany?.id} onWybierz={szerokiEkran ? wybierz : undefined} /></li>
           ))}
         </ul>
         {wybrany && (
           <aside className="panel-szczegolow karta" aria-label="Szczegóły wybranego terminu">
+            <p className="sr-only" role="status">Wybrany termin: {wybrany.przedmiot}, {wybrany.data}, {wybrany.godzina}</p>
             <SzczegolyTerminu termin={wybrany} poziom={2} />
+            <a className="link-akcji" href={szczegolyUrl(wybrany.id)}>Otwórz szczegóły ›</a>
           </aside>
         )}
       </div>

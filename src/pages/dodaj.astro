@@ -38,7 +38,7 @@ const przedmioty = [...new Set(seed.map(termin => termin.przedmiot))]
     <label for="zakres">Zakres materiału (opcjonalnie)</label><textarea id="zakres" name="zakres"></textarea>
     <label for="notatki">Notatki (opcjonalnie)</label><textarea id="notatki" name="notatki"></textarea>
     <p id="problem-zapisu" role="alert"></p>
-    <div><button class="przycisk przycisk--glowny" type="submit">Zapisz termin</button> <a href={url('/terminy')}>Anuluj</a></div>
+    <div><button class="przycisk przycisk--glowny" type="submit">Zapisz termin</button> <a class="link-akcji" href={url('/terminy')}>Anuluj</a></div>
   </form>
 </Layout>
 <style>

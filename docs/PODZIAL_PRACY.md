@@ -5,18 +5,20 @@ Projekt: **Planer sesji i terminów** · Metody opracowywania interfejsów użyt
 Zakresy pracy: ramy, start, lista i szczegóły oraz formularz, dane i operacje.
 Terminy według harmonogramu prowadzącej (K1 17.11, L5 18.11, L6 25.11, K2 02.12, L8 09.12, L9 16.12, oddanie 12.01, pokaz 13.01).
 
+Materiał do oddania w Teams: [K2 — zespół 8](K2-zespol-8.pdf). W ogłoszeniu termin przesłania pliku to 07.12, godz. 23:59, a termin sprawdzenia działania to 09.12.
+
 ## Ramy, start, lista i szczegóły
 
 | Termin | Zadanie | Pliki / materiały | Status |
 |---|---|---|---|
 | do 17.11 (K1) | Mapa ekranów i uzasadnienie modelu nawigacji, makiety low-fi listy oraz widoku na telefonie | `docs/k1/nawigacja-i-makiety.html`; wspólny `docs/k1/K1-zespol-8.pdf` | Gotowe |
-| 18.11 (L5) | Dopracować `Layout`, `Nav` i tokeny CSS (kolory, fonty), sprawdzić spójność na 4 ekranach | `Layout.astro`, `Nav.astro`, `global.css` | Do zrobienia |
+| 18.11 (L5) | Dopracować `Layout`, `Nav` i tokeny CSS (kolory, fonty), sprawdzić spójność na 4 ekranach | `Layout.astro`, `Nav.astro`, `global.css` | Gotowe |
 | 25.11 (L6) | Ekran startowy: najbliższy termin jako element dominujący (większa karta, liczba dni do terminu) i wyraźny przycisk „Dodaj termin” | `index.astro`, `NajblizszyTermin.tsx`, `NumberTicker.tsx` | Gotowe |
 | 25.11 (L6) | Lista: grupowanie lub filtr po przedmiocie, znacznik typu z ikoną i tekstem, wyróżnienie terminów pilnych | `terminy.astro`, `ListaTerminow.tsx`, `TerminCard.tsx`, `TypBadge.tsx`, `SpotlightCard.tsx` | Gotowe |
 | 02.12 (L7) | Wybór dwupanelowy na szerokim ekranie (lista + szczegóły obok), na wąskim przejście na osobny ekran | `terminy.astro`, `termin.astro`, `ListaTerminow.tsx` | Gotowe |
 | 02.12 (L7) | Czytelny ekran szczegółów (układ, data i dni do terminu, puste pola jako „brak”) | `termin.astro`, `SzczegolyTerminu.tsx` | Gotowe |
-| 09.12 (L8) | Wąski ekran: układ w jednej kolumnie, cele dotyku, test w narzędziach deweloperskich telefonu | CSS | Do zrobienia |
-| 09.12 (L8) | Kontrast 4,5:1 (DevTools) i sprawdzenie, że kolor nie jest jedynym nośnikiem informacji | CSS, komponenty | Do zrobienia |
+| 09.12 (L8) | Wąski ekran: układ w jednej kolumnie, cele dotyku, test w narzędziach deweloperskich telefonu | CSS | Gotowe. Emulacja Edge przy 320, 390 i 767 px, dodatkowo próg 768 px. |
+| 09.12 (L8) | Kontrast 4,5:1 (DevTools) i sprawdzenie, że kolor nie jest jedynym nośnikiem informacji | CSS, komponenty | Gotowe. W sprawdzonych parach tekstu i tła najmniejszy kontrast to 5,72:1. |
 
 ## Formularz, dane i operacje
 

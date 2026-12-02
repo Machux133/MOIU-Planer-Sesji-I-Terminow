@@ -17,7 +17,7 @@ export default function TerminCard({ termin: t, wybrany = false, onWybierz }: Pr
   const dni = dniTekst(daysUntil(t.data));
 
   function klik(e: MouseEvent<HTMLAnchorElement>) {
-    if (onWybierz && matchMedia('(min-width: 48rem)').matches) {
+    if (onWybierz && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
       e.preventDefault();
       onWybierz(t.id);
     }
@@ -29,8 +29,9 @@ export default function TerminCard({ termin: t, wybrany = false, onWybierz }: Pr
         <a className="karta-terminu__link" href={szczegolyUrl(t.id)} onClick={klik} aria-current={wybrany ? 'true' : undefined}>
           {t.przedmiot}
         </a>
+        {wybrany && <span className="karta-terminu__wybor" aria-hidden="true">✓ Wybrany</span>}
         {pilny
-          ? <span className="pilne"><TriangleAlert size={16} aria-hidden="true" />{dni[0].toUpperCase() + dni.slice(1)}</span>
+          ? <span className="pilne"><TriangleAlert size={16} aria-hidden="true" />Pilny · {dni}</span>
           : <span className="karta-terminu__dni">{dni}</span>}
       </div>
       <div className="karta-terminu__dol">

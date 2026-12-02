@@ -19,8 +19,8 @@ export default function SzczegolyTerminu({ termin: t, poziom = 1 }: { termin?: T
       <Naglowek className="szczegoly__tytul">{t.przedmiot}</Naglowek>
       <TypBadge typ={t.typ} />
       <p className={`szczegoly__kiedy${czyPilny(t) ? ' szczegoly__kiedy--pilny' : ''}`}>
-        <strong>{formatData(t.data)}, {t.godzina}</strong>
-        <span>{dniTekst(daysUntil(t.data))}</span>
+        <strong><time dateTime={`${t.data}T${t.godzina}`}>{formatData(t.data)}, {t.godzina}</time></strong>
+        <span>{czyPilny(t) && 'Pilny · '}{dniTekst(daysUntil(t.data))}</span>
       </p>
       <dl className="szczegoly__dane">
         {wiersze.map(([k, v]) => (

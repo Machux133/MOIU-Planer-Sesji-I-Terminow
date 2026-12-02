@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import NajblizszyTermin from '../components/NajblizszyTermin';
 ---
 <Layout tytul="Start">
-  <h1>Planer sesji i terminów</h1>
+  <h1>Zaplanuj naukę przed zaliczeniami</h1>
   <!-- Dane są w localStorage, więc wyspa renderuje się tylko w przeglądarce. -->
   <NajblizszyTermin client:only="react">
     <p slot="fallback" class="karta">Ładowanie…</p>

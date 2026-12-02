@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
+import { url } from '../lib/url';
 
 interface Props { tytul: string; szeroki?: boolean }
 const { tytul, szeroki = false } = Astro.props;
@@ -15,10 +16,18 @@ const { tytul, szeroki = false } = Astro.props;
   <body>
     <a class="skip-link" href="#tresc">Przejdź do treści</a>
     <div class="app">
-      <Nav />
-      <main class:list={["tresc", { "tresc--szeroka": szeroki }]} id="tresc">
-        <slot />
-      </main>
+      <header class="naglowek">
+        <a class="marka" href={url('/')}>Planer sesji</a>
+        <Nav />
+      </header>
+      <div class="obszar-tresci">
+        <main class:list={["tresc", { "tresc--szeroka": szeroki }]} id="tresc" tabindex="-1">
+          <slot />
+        </main>
+        <footer class:list={["stopka", { "tresc--szeroka": szeroki }]}>
+          Planer sesji i terminów · Projekt MOIU
+        </footer>
+      </div>
     </div>
   </body>
 </html>

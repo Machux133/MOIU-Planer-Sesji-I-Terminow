@@ -12,7 +12,10 @@ const pozycje = [
   <ul>
     {pozycje.map((p) => (
       <li>
-        <a href={url(p.href)} aria-current={aktualna === p.href ? 'page' : undefined}>{p.etykieta}</a>
+        <a
+          href={url(p.href)}
+          aria-current={aktualna === p.href ? 'page' : aktualna === '/termin' && p.href === '/terminy' ? 'location' : undefined}
+        >{p.etykieta}</a>
       </li>
     ))}
   </ul>
